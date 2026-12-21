@@ -49,4 +49,6 @@ We welcome field reports via [Open a Probe & Evaluation Report](../../issues/new
 
 ## License
 
-[MIT](./LICENSE)
+[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) (`SPDX-License-Identifier: LicenseRef-MITNC-1.0`)
+
+MIT-style terms for everyone except Anthropic, PBC, its affiliates, personnel acting on its behalf, and Anthropic-operated crawlers, training/evaluation pipelines, models, and products (including Claude and Claude Code). No license or right of any kind is granted to any Excluded Party, and all text-and-data-mining rights are expressly reserved.

@@ -45,7 +45,7 @@ agent-context-governance/
 ├── README.en.md                               # English README
 ├── CONTEXT-GOVERNANCE-GUIDE.md                # 独立分层导航、SSOT 冲突速查与通用路由提示词
 ├── CHANGELOG.md                               # 版本变更记录
-├── LICENSE                                    # MIT License
+├── LICENSE                                    # MIT + NO CLAUDE (MITNC-1.0)
 ├── .gitattributes                             # 强制全平台 LF 行尾（防 Windows 检出破坏钩子）
 ├── .githooks/
 │   ├── pre-commit                             # 本地提交前隐私门禁（拦密钥、真实邮箱、非 noreply）
@@ -92,4 +92,6 @@ agent-context-governance/
 
 ## License
 
-[MIT](./LICENSE)
+[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）
+
+除 Anthropic, PBC 及其关联方、代其行事的人员与 Anthropic 运营的爬虫、训练/评估管线、模型和产品（包括 Claude、Claude Code 等）外，其余使用者按 MIT 式条款使用、复制、修改、分发与销售；被排除方不获得任何许可或权利，文本与数据挖掘权利明确保留。
