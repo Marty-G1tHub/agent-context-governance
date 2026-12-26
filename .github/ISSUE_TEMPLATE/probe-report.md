@@ -10,10 +10,10 @@ assignees: ''
 
 ## 1. 测试环境 / Environment
 
-- **宿主 / CLI**：<!-- 例如：Antigravity CLI (agy) / Claude Code / Codex / Cursor / 自建 Agent -->
-- **模型与版本**：<!-- 例如：Gemini / Claude / GPT 具体型号 -->
+- **宿主 / CLI**：<!-- 例如：Antigravity CLI (agy) / Codex / Cursor / 自建 Agent -->
+- **模型与版本**：<!-- 例如：Gemini / GPT / 开源模型具体型号 -->
 - **操作系统与 Shell**：<!-- 例如：Windows 11 + PowerShell 7.x / macOS + zsh / Ubuntu + bash -->
-- **本仓库版本（Tag 或 Commit SHA）**：<!-- 例如：v0.1.0 或 main@<short-sha> -->
+- **本仓库版本（Tag 或 Commit SHA）**：<!-- 例如：v0.2.0 或 main@<short-sha> -->
 - **选用的路由与技能**：
   - [ ] 路由 A：`agent-context-engineering` + `waste-and-fabrication-guard`
   - [ ] 路由 B：`agy-cli-reliability-guard`（方案 A 统一日志 / 方案 B `.agent_out/`）

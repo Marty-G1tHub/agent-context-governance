@@ -31,7 +31,7 @@
 
 ## 跨版本边界与不承诺
 
-- **宿主行为跨版本与跨 CLI 差异**：文中 `agy` 规则与子代理机制基于 Antigravity 官方公开文档（`antigravity.google/docs/rules`、`subagents`），但不同 CLI 版本及其他终端 Coding CLI（Claude Code / Codex）的具体加载机制可能存在差异，一律以部署时的本地探针实测为准。
+- **宿主行为跨版本与跨 CLI 差异**：文中 `agy` 规则与子代理机制基于 Antigravity 官方公开文档（`antigravity.google/docs/rules`、`subagents`），但不同 CLI 版本及其他兼容终端 Coding CLI（如 Codex / Cursor）的具体加载机制可能存在差异，一律以部署时的本地探针实测为准。
 - **不承诺真实账单下降幅度**：缓存命中策略、分词器与具体任务形态不同，省额度效果需以实际使用观测为准。
 - **不承诺运行时硬安全隔离**：在无外部出入口中间件的封闭/半封闭 CLI 中，隐私与只读规则依赖提示词纪律与宿主沙箱，不能替代前置扫描器或密钥管理服务。
 - **不承诺 `model_decision` 100% 触发**：按需加载依赖模型对 `description` 的匹配判断；若实测漏触发，须通过补充关键词或将核心隔离句并入第一层兜底。
