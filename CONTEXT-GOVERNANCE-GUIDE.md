@@ -14,8 +14,8 @@
 
 | 技能 | 角色定位 | 适用环境 | 核心口径 | 互斥与禁装边界 |
 | :--- | :--- | :--- | :--- | :--- |
-| [agent-context-engineering](./skills/agent-context-engineering/SKILL.md) | 完整基座 + 工具链规范 | 可控多代理工作区（自建或计划接入 Phase 1–3 本地中间件/校验工具的环境） | L0 `<=2,500 tokens`；L1 60%/75%；外置 `>=40` 行或 `1,500` 字符；隔离 `>3` 文件或累计 `>=4` 次操作；双向出入口中间件与 64 位 SHA-256 | 不整包套到半封闭终端 Coding CLI（40 行与 3 次隔离会在日常读代码时死锁） |
-| [waste-and-fabrication-guard](./skills/waste-and-fabrication-guard/SKILL.md) | 通用增量补丁包（按条勾选） | 任意 `AGENTS.md` 增量补强（可单独用于轻量 Agent，或按条去重合入上述基座） | 首段防限智硬线；变形秘密（含拆分/编码/转述）；渐进披露补载；quote-first；引用校验 FAIL 阻断；CoVe 盲检；7 条编码执行纪律 | **不是**日常任务临时加载用来省额度的技能（12 处增补净增 +825 B）；合入时必须去重，且阈值与日志落点服从基座 |
+| [agent-context-engineering](./skills/agent-context-engineering/SKILL.md) | 完整基座 + 工具链规范 | 可控多代理工作区（自建或计划接入 Phase 1–3 本地中间件/校验工具的环境） | L0 `<=2,500 tokens`；L1 60%/75%；外置 `>=40` 行或 `1,500` 字符；隔离 `>3` 文件或累计 `>=4` 次操作；双向出入口中间件、64 位 SHA-256、四层零预载、单向只读镜像与五类盲探针验收 | 不整包套到半封闭终端 Coding CLI（40 行与 3 次隔离会在日常读代码时死锁） |
+| [waste-and-fabrication-guard](./skills/waste-and-fabrication-guard/SKILL.md) | 通用增量补丁包（按条勾选） | 任意 `AGENTS.md` 增量补强（可单独用于轻量 Agent，或按条去重合入上述基座） | 首段防限智硬线；变形秘密（含拆分/编码/转述）；渐进披露补载；quote-first；引用校验 FAIL 阻断；CoVe 盲检；7 条编码执行纪律、§11–§12b（准入/陈旧/矛盾显式化/负事实墓碑）、§13 AI 使用铁律、§14 零预载与防漂移增量 | **不是**日常任务临时加载用来省额度的技能（12 处增补净增 +825 B）；合入时必须去重，且阈值与日志落点服从基座 |
 | [agy-cli-reliability-guard](./skills/agy-cli-reliability-guard/SKILL.md) | 终端 Coding CLI 两层实战基座 | Antigravity CLI（`agy`）、Claude Code、Codex 等终端编码 CLI | Layer 1 常驻约 1,200 非空白字符（~1–1.3K token/轮）；代码切片 ~200/300 行；命令外置 `>=150` 行或 `6,000` 字符（豁免 `git diff`）；熔断 2 次失败 / 5 次无增量；Layer 2 按需高风险护栏（`trigger: model_decision`） | **严禁整包覆盖**已启用 `agent-context-engineering` 的可控多代理主工作区 |
 
 ---
