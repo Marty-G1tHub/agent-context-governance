@@ -1,6 +1,6 @@
 # 上下文与防幻觉治理导航（三技能分层搭配）
 
-本文件是独立导航与通用提示词入口，**不随任何技能自动加载**，仅在设计、重构或审计 `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` 等常驻指令文件时供负责人或配置型 AI 查阅。
+本文件是独立导航与通用提示词入口，**不随任何技能自动加载**，仅在设计、重构或审计 `AGENTS.md` / `GEMINI.md` 等常驻指令文件时供负责人或配置型 AI 查阅。
 
 三份相关技能按环境与体量分层递进，**禁止无脑全量叠加**：
 
@@ -16,7 +16,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | [agent-context-engineering](./skills/agent-context-engineering/SKILL.md) | 完整基座 + 工具链规范 | 可控多代理工作区（自建或计划接入 Phase 1–3 本地中间件/校验工具的环境） | L0 `<=2,500 tokens`；L1 60%/75%；外置 `>=40` 行或 `1,500` 字符；隔离 `>3` 文件或累计 `>=4` 次操作；双向出入口中间件、64 位 SHA-256、四层零预载、单向只读镜像与五类盲探针验收 | 不整包套到半封闭终端 Coding CLI（40 行与 3 次隔离会在日常读代码时死锁） |
 | [waste-and-fabrication-guard](./skills/waste-and-fabrication-guard/SKILL.md) | 通用增量补丁包（按条勾选） | 任意 `AGENTS.md` 增量补强（可单独用于轻量 Agent，或按条去重合入上述基座） | 首段防限智硬线；变形秘密（含拆分/编码/转述）；渐进披露补载；quote-first；引用校验 FAIL 阻断；CoVe 盲检；7 条编码执行纪律、§11–§12b（准入/陈旧/矛盾显式化/负事实墓碑）、§13 AI 使用铁律、§14 零预载与防漂移增量 | **不是**日常任务临时加载用来省额度的技能（12 处增补净增 +825 B）；合入时必须去重，且阈值与日志落点服从基座 |
-| [agy-cli-reliability-guard](./skills/agy-cli-reliability-guard/SKILL.md) | 终端 Coding CLI 两层实战基座 | Antigravity CLI（`agy`）、Claude Code、Codex 等终端编码 CLI | Layer 1 常驻约 1,200 非空白字符（~1–1.3K token/轮）；代码切片 ~200/300 行；命令外置 `>=150` 行或 `6,000` 字符（豁免 `git diff`）；熔断 2 次失败 / 5 次无增量；Layer 2 按需高风险护栏（`trigger: model_decision`） | **严禁整包覆盖**已启用 `agent-context-engineering` 的可控多代理主工作区 |
+| [agy-cli-reliability-guard](./skills/agy-cli-reliability-guard/SKILL.md) | 终端 Coding CLI 两层实战基座 | Antigravity CLI（`agy`）、Codex、Cursor 等兼容终端编码 CLI | Layer 1 常驻约 1,200 非空白字符（~1–1.3K token/轮）；代码切片 ~200/300 行；命令外置 `>=150` 行或 `6,000` 字符（豁免 `git diff`）；熔断 2 次失败 / 5 次无增量；Layer 2 按需高风险护栏（`trigger: model_decision`） | **严禁整包覆盖**已启用 `agent-context-engineering` 的可控多代理主工作区 |
 
 ---
 
@@ -27,7 +27,7 @@
    - **去重补丁**：从 `waste-and-fabrication-guard` 抽取防限智硬线、变形秘密（拆分/编码/转述）、渐进披露补载、quote-first、CoVe 盲检及不重复的编码执行纪律。
    - **不装**：不整包合入 `agy-cli-reliability-guard`。
 
-2. **路由 B：终端 Coding CLI（如 `agy` / Claude Code / Codex）**
+2. **路由 B：终端 Coding CLI（如 `agy` / Codex / Cursor）**
    - **基座**：`agy-cli-reliability-guard`（第一层常驻核心 + 第二层 `high-risk-guard.md` 按需护栏）
    - **去重补丁**：仅从 `waste-and-fabrication-guard` 抽取不冲突条目（如 quote-first、渐进披露补载、CoVe 盲检措辞）。`agy-cli-reliability-guard` 已内置并行只读、最小测试、失败 2 次换方案、禁删断言、`/compact` 与 `/clear` 分流，无需重复搬运 7 条编码执行纪律。
    - **不装**：不引入 `agent-context-engineering` 的 40 行外置与 3 次隔离口径。
@@ -57,11 +57,11 @@
 复制下面提示词发给任意具备文件读写（或 GitHub 读取）能力的 AI，替换尖括号占位符即可完成「自动路由 + 去重审计 + 备份落盘 + 装后探针」：
 
 ```text
-你现在负责依据三份治理技能，为当前工作区/环境审计并增量优化常驻指令文件（AGENTS.md / CLAUDE.md / GEMINI.md）。
+你现在负责依据三份治理技能，为当前工作区/环境审计并增量优化常驻指令文件（AGENTS.md / GEMINI.md）。
 
 ## 输入信息
 - 目标常驻文件路径：<填写路径，例如 ./AGENTS.md 或 ~/.gemini/AGENTS.md>
-- 目标运行环境：<填写其一，或写“由你根据目录与工具自动探测”：路由 A 可控多代理工作区 | 路由 B 终端 Coding CLI（如 agy / Claude Code / Codex） | 路由 C 通用轻量 Agent>
+- 目标运行环境：<填写其一，或写“由你根据目录与工具自动探测”：路由 A 可控多代理工作区 | 路由 B 终端 Coding CLI（如 agy / Codex / Cursor） | 路由 C 通用轻量 Agent>
 - 技能来源：<填写本地克隆目录路径（推荐先 git clone 到本地），或写 GitHub 公开仓库 Marty-G1tHub/agent-context-governance>
   - 导航索引：CONTEXT-GOVERNANCE-GUIDE.md
   - 技能 1：skills/agent-context-engineering

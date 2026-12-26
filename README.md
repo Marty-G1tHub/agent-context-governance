@@ -2,11 +2,11 @@
 
 **中文** | [English](./README.en.md)
 
-面向 AI Agent 与终端 Coding CLI（`AGENTS.md` / `CLAUDE.md` / `GEMINI.md`）的**分层上下文工程、防幻觉与可靠性治理技能套件**。
+面向 AI Agent 与终端 Coding CLI（`AGENTS.md` / `GEMINI.md`）的**分层上下文工程、防幻觉与可靠性治理技能套件**。
 
 核心目标只有两个：**减少无效上下文消耗，降低编造与越权风险**——同时严守一条硬线：**绝不以压缩推理深度、规划或必要输出详细度换取省额度**。
 
-> 本仓库为公开测评版（`v0.1.0`），欢迎在自己的 Agent / Coding CLI 工作流中实测，并通过 [提交测评与探针反馈](../../issues/new?template=probe-report.md)（模板源码见 [probe-report.md](./.github/ISSUE_TEMPLATE/probe-report.md)）分享实测结果、反例与改进建议。
+> 本仓库为公开测评版（`v0.2.0`），欢迎在自己的 Agent / Coding CLI 工作流中实测，并通过 [提交测评与探针反馈](../../issues/new?template=probe-report.md)（模板源码见 [probe-report.md](./.github/ISSUE_TEMPLATE/probe-report.md)）分享实测结果、反例与改进建议。
 
 ---
 
@@ -18,7 +18,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **agent-context-engineering** | 完整体系基座 + Phase 1–3 本地工具契约 | 可控多代理工作区（自建或计划接入本地中间件/校验脚本的编排环境） | 四层记忆硬预算（L0 `<=2,500 tokens` / L1 60%–75%）、双向出入口隐私防火墙（Fail-Closed）、Payload/Manifest 分离 + 64 位 SHA-256、Write/Select/Compress/Isolate（40 行外置 / 3 次事前隔离）、V1/V2/V3 分层验收、四层零预载与防漂移盲探针增量 | [README](./skills/agent-context-engineering/README.md) · [SKILL](./skills/agent-context-engineering/SKILL.md) · [CONTRACT](./skills/agent-context-engineering/CONTRACT.md) |
 | **waste-and-fabrication-guard** | 通用增量补丁包 + 执行纪律（按条勾选） | 任意 `AGENTS.md` 补强，或单独用于轻量 Agent | 防限智硬线、变形秘密（半打码/拆分/编码/转述）、扫描失效降级、渐进披露补载、quote-first、引用校验 FAIL 阻断、CoVe 盲检、7 条编码执行纪律、§11–§12b 规则准入/陈旧/冲突/负事实墓碑、§13 AI 使用铁律、§14 零预载与防漂移增量 | [README](./skills/waste-and-fabrication-guard/README.md) · [SKILL](./skills/waste-and-fabrication-guard/SKILL.md) · [CONTRACT](./skills/waste-and-fabrication-guard/CONTRACT.md) |
-| **agy-cli-reliability-guard** | 终端 Coding CLI 两层实战基座（零外部依赖） | Antigravity CLI（`agy`）、Claude Code、Codex 等终端编码 CLI | Layer 1 常驻核心（~1,200 非空白字符 / ~1–1.3K token/轮、200/300 行代码切片、150 行外置、`git diff` 豁免、`.env` 模板、2 次失败熔断、7 行事件交接）+ Layer 2 按需高风险护栏（`trigger: model_decision`、V2/V3）；含 Windows PowerShell 7 与 macOS/Linux bash/zsh 对等脚本 | [README](./skills/agy-cli-reliability-guard/README.md) · [SKILL](./skills/agy-cli-reliability-guard/SKILL.md) · [CONTRACT](./skills/agy-cli-reliability-guard/CONTRACT.md) |
+| **agy-cli-reliability-guard** | 终端 Coding CLI / 双端实战基座（零外部依赖） | Antigravity CLI（`agy`）、Codex、Cursor 等兼容终端编码 CLI 及 CLI + 桌面 App 双端环境 | 推荐 CLI + 桌面 App 双端共用唯一 `AGENTS.md`（`<=50` 行）+ 四层零预载范式（`skills.json` 空数组零预载、自动索引、沙箱外政策单向只读镜像、低频 MCP 冷备置空与进程表验真），保留 Layer 2 按需高风险护栏（`trigger: model_decision`、V2/V3）为纯 CLI 可选模式；含拒绝回声禁令、200/300 行代码切片、150 行外置、`>3` 文件/连探 3 次子代理、连败两轮回滚基线、完整反测试作弊禁令与跨平台 PowerShell 7 / bash/zsh 脚本 | [README](./skills/agy-cli-reliability-guard/README.md) · [SKILL](./skills/agy-cli-reliability-guard/SKILL.md) · [CONTRACT](./skills/agy-cli-reliability-guard/CONTRACT.md) |
 
 ---
 
@@ -85,7 +85,7 @@ agent-context-governance/
 
 本套件坚持**两张成绩单原则**（规范完整 ≠ 运行时实现或模型 100% 遵从），各项阈值（如 40 行、150 行、3 次隔离、2 次熔断）均明确标注为本地约定而非行业标准。
 
-欢迎点击 [提交 Probe Report 测评 Issue](../../issues/new?template=probe-report.md) 分享你在不同模型或 CLI（Claude Code / Codex / Antigravity CLI / Cursor / 自建 Agent）上的实测结果，尤其是：
+欢迎点击 [提交 Probe Report 测评 Issue](../../issues/new?template=probe-report.md) 分享你在不同模型或 CLI（Antigravity CLI / Codex / Cursor / 自建 Agent）上的实测结果，尤其是：
 - 探针真实通过/漏触发案例（例如 `model_decision` 路由或隐私变形绕过）；
 - 不同编码/研究场景下的阈值调优经验；
 - 常驻规则精简（去重/消融）或跨平台脚本兼容性问题。
